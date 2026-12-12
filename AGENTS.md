@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Sample data lives in `src/data/`, calculation logic in pure functions in `src/lib/*-model.ts` with tests in `src/test/`; keeps models swappable for real data sources later.
+- Heat scenario state is shared through `ScenarioProvider` (`src/components/coolbeam/scenario-context.tsx`), mounted in `__root.tsx`; every section reads the same plan.
+- Reusable app UI (panels, badges, range and segmented controls, heat grid) lives in `src/components/coolbeam/`; routes compose these rather than restyling inline.
+- Heat band colours are the `--heat-1..5` tokens in `src/styles.css`; never hard-code heat colours in components.
