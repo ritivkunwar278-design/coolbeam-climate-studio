@@ -36,3 +36,6 @@ use the editor.
 - Reusable app UI (panels, badges, range and segmented controls, heat grid) lives in `src/components/coolbeam/`; routes compose these rather than restyling inline.
 - Heat band colours are the `--heat-1..5` tokens in `src/styles.css`; never hard-code heat colours in components.
 - The heat exposure screening index lives in `src/lib/engine.ts` (user-named file, exception to the `*-model.ts` naming); UI imports it and never re-implements the formula.
+- AI calls go through `@lovable.dev/ai-gateway` in `src/lib/*.server.ts` only, reached via server routes under `src/routes/api/`; request/response schemas sit in a client-safe sibling `.ts`. Keeps the key and prompts off the browser.
+- `/api/climate-advice` always answers JSON `{ ok: true, ... }` or `{ ok: false, error: { code, message, retryable } }`; the frontend branches on `ok`, never on raw provider errors.
+- The climate-advice AI call has a user-requested timeout (overrides the gateway's run-to-completion default); keep it unless the user says otherwise.
