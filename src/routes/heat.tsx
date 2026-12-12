@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ExposureGrid, ExposureLegend } from "@/components/coolbeam/exposure-grid";
 import { HeatGrid, HeatLegend } from "@/components/coolbeam/heat-grid";
 import { useScenario } from "@/components/coolbeam/scenario-context";
 import { PageHeader, Panel, PanelTitle, RangeField, Segmented } from "@/components/coolbeam/ui-bits";
 import { Button } from "@/components/ui/button";
+import { formatIndex, INCREASE_LIMITS } from "@/lib/exposure-scenario-model";
 import { conditionOptions, formatNumber, formatTemp, heatLabel, MAX_COOLING } from "@/lib/heat-model";
 
 const description =
-  "Select a city zone, adjust tree canopy, cool roofs and reflective paving, and see the illustrative effect on surface temperature.";
+  "Select a sample cell, raise tree canopy and cool-roof coverage, and see the illustrative Heat Exposure Index respond.";
 
 export const Route = createFileRoute("/heat")({
   head: () => ({
@@ -39,19 +41,103 @@ function ResultRow({ label, value, strong = false }: { label: string; value: str
   );
 }
 
+function proposedHint(existing: number, proposed: number, increase: number): string {
+  const capped = existing + increase > 100 ? " (capped at 100%)" : "";
+  return `Existing ${existing}% → proposed ${proposed}%${capped}`;
+}
+
 function HeatPage() {
   const s = useScenario();
   const current = s.results.find((r) => r.zone.id === s.selectedId) ?? s.results[0];
-  if (!current) return null;
+  const cell = s.cellResults.find((r) => r.cell.id === s.cellId) ?? s.cellResults[0];
+  if (!current || !cell) return null;
   const { zone, plan } = current;
 
   return (
     <div>
-      <PageHeader eyebrow="Heat Intelligence" title="Test cooling measures zone by zone">
-        Choose a zone on the grid, then move the sliders to see how each measure changes its
-        surface temperature and the city average.
+      <PageHeader eyebrow="Heat Intelligence" title="Test cooling measures cell by cell">
+        Choose a cell on the grid, then move the sliders to see how more tree canopy and cool
+        roofs change its Heat Exposure Index.
       </PageHeader>
 
+      <h2 className="mb-4 text-xl font-semibold tracking-tight text-foreground">Heat Exposure Index</h2>
+      <div className="mb-12 grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-start">
+        <Panel>
+          <PanelTitle
+            title="Neighbourhood cell grid"
+            hint="Nine sample cells scored 0 to 100. Select one to test a scenario."
+          />
+          <ExposureGrid results={s.cellResults} selectedId={cell.cell.id} onSelect={s.selectCell} />
+          <ExposureLegend />
+          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+            Illustrative screening index for comparing cells. It is not a measured temperature or a
+            validated physical climate model.
+          </p>
+        </Panel>
+
+        <div className="space-y-6">
+          <Panel>
+            <PanelTitle
+              title={cell.cell.name}
+              hint={`Existing: ${cell.cell.treeCanopy}% tree canopy · ${cell.cell.coolRoofCoverage}% cool roofs`}
+              badge={false}
+            />
+            <div className="space-y-5">
+              <RangeField
+                id="tree-canopy-increase"
+                label="Tree canopy increase"
+                value={cell.increase.treeCanopy}
+                min={0}
+                max={INCREASE_LIMITS.treeCanopy}
+                unit=" pts"
+                hint={proposedHint(cell.cell.treeCanopy, cell.proposed.treeCanopy, cell.increase.treeCanopy)}
+                onChange={(v) => s.setIncrease(cell.cell.id, { treeCanopy: v })}
+              />
+              <RangeField
+                id="cool-roof-increase"
+                label="Cool-roof coverage increase"
+                value={cell.increase.coolRoofCoverage}
+                min={0}
+                max={INCREASE_LIMITS.coolRoofCoverage}
+                unit=" pts"
+                hint={proposedHint(
+                  cell.cell.coolRoofCoverage,
+                  cell.proposed.coolRoofCoverage,
+                  cell.increase.coolRoofCoverage,
+                )}
+                onChange={(v) => s.setIncrease(cell.cell.id, { coolRoofCoverage: v })}
+              />
+            </div>
+            <div className="mt-6">
+              <Button type="button" variant="outline" onClick={() => s.resetCell(cell.cell.id)}>
+                Reset to baseline
+              </Button>
+            </div>
+          </Panel>
+
+          <Panel>
+            <PanelTitle title="Index results" hint="Sample screening output, not a forecast." />
+            <dl className="divide-y" data-testid="index-results">
+              <ResultRow label="Baseline index" value={formatIndex(cell.baselineIndex)} />
+              <ResultRow label="Proposed index" value={formatIndex(cell.proposedIndex)} strong />
+              <ResultRow
+                label="Change"
+                value={cell.change < 0 ? `−${formatIndex(Math.abs(cell.change))}` : formatIndex(cell.change)}
+              />
+              <ResultRow
+                label="Relative exposure"
+                value={
+                  cell.baselineClass === cell.proposedClass
+                    ? cell.proposedClass
+                    : `${cell.baselineClass} → ${cell.proposedClass}`
+                }
+              />
+            </dl>
+          </Panel>
+        </div>
+      </div>
+
+      <h2 className="mb-4 text-xl font-semibold tracking-tight text-foreground">Surface temperature sample</h2>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-start">
         <Panel>
           <PanelTitle title="City heat grid" hint="Nine sample zones. Select one to edit its plan." />
