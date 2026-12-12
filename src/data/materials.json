@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "title": "Placeholder material emission factors",
+    "dataStatus": "illustrative",
+    "verificationStatus": "unverified",
+    "disclaimer": "ILLUSTRATIVE AND UNVERIFIED. These factors are placeholders for prototyping, not taken from any published database, and must not be used for reporting or decisions. Replace each one with a sourced, verified factor before real use."
+  },
+  "materials": [
+    {
+      "id": "concrete",
+      "name": "Concrete (placeholder)",
+      "quantityField": "concreteVolumeM3",
+      "emissionFactor": 300,
+      "unit": "kgCO2e per m3",
+      "source": "None - illustrative placeholder, no source assigned",
+      "geography": "Not specified",
+      "lifecycleBoundary": "Not specified",
+      "verificationStatus": "unverified",
+      "dataStatus": "illustrative"
+    },
+    {
+      "id": "steel",
+      "name": "Steel (placeholder)",
+      "quantityField": "steelMassKg",
+      "emissionFactor": 2,
+      "unit": "kgCO2e per kg",
+      "source": "None - illustrative placeholder, no source assigned",
+      "geography": "Not specified",
+      "lifecycleBoundary": "Not specified",
+      "verificationStatus": "unverified",
+      "dataStatus": "illustrative"
+    }
+  ]
+}

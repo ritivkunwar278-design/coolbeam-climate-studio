@@ -1,0 +1,26 @@
+{
+  "metadata": {
+    "title": "Illustrative neighbourhood grid cells",
+    "dataStatus": "illustrative",
+    "disclaimer": "Invented sample values for prototyping only. The cells have no geographic coordinates and do not represent measured or real neighbourhoods in any city.",
+    "units": {
+      "builtUpDensity": "percent (0-100)",
+      "imperviousCoverage": "percent (0-100)",
+      "treeCanopy": "percent (0-100)",
+      "coolRoofCoverage": "percent (0-100)",
+      "concreteVolumeM3": "cubic metres",
+      "steelMassKg": "kilograms"
+    }
+  },
+  "cells": [
+    { "id": "cell-01", "name": "Sample Cell 1 - Dense Bazaar Block", "dataStatus": "illustrative", "builtUpDensity": 88, "imperviousCoverage": 91, "treeCanopy": 4, "coolRoofCoverage": 6, "concreteVolumeM3": 148000, "steelMassKg": 11200000 },
+    { "id": "cell-02", "name": "Sample Cell 2 - Riverside Housing", "dataStatus": "illustrative", "builtUpDensity": 54, "imperviousCoverage": 58, "treeCanopy": 23, "coolRoofCoverage": 12, "concreteVolumeM3": 76000, "steelMassKg": 5300000 },
+    { "id": "cell-03", "name": "Sample Cell 3 - Transit Interchange", "dataStatus": "illustrative", "builtUpDensity": 72, "imperviousCoverage": 95, "treeCanopy": 3, "coolRoofCoverage": 9, "concreteVolumeM3": 121000, "steelMassKg": 9800000 },
+    { "id": "cell-04", "name": "Sample Cell 4 - Warehouse Belt", "dataStatus": "illustrative", "builtUpDensity": 67, "imperviousCoverage": 89, "treeCanopy": 2, "coolRoofCoverage": 31, "concreteVolumeM3": 93000, "steelMassKg": 14600000 },
+    { "id": "cell-05", "name": "Sample Cell 5 - Campus Quarter", "dataStatus": "illustrative", "builtUpDensity": 41, "imperviousCoverage": 47, "treeCanopy": 29, "coolRoofCoverage": 18, "concreteVolumeM3": 58000, "steelMassKg": 4100000 },
+    { "id": "cell-06", "name": "Sample Cell 6 - Mixed-Use Corridor", "dataStatus": "illustrative", "builtUpDensity": 79, "imperviousCoverage": 83, "treeCanopy": 8, "coolRoofCoverage": 14, "concreteVolumeM3": 132000, "steelMassKg": 10400000 },
+    { "id": "cell-07", "name": "Sample Cell 7 - Low-Rise Homes", "dataStatus": "illustrative", "builtUpDensity": 48, "imperviousCoverage": 52, "treeCanopy": 17, "coolRoofCoverage": 5, "concreteVolumeM3": 44000, "steelMassKg": 2700000 },
+    { "id": "cell-08", "name": "Sample Cell 8 - Parkland Edge", "dataStatus": "illustrative", "builtUpDensity": 9, "imperviousCoverage": 14, "treeCanopy": 61, "coolRoofCoverage": 0, "concreteVolumeM3": 6500, "steelMassKg": 380000 },
+    { "id": "cell-09", "name": "Sample Cell 9 - Office Cluster", "dataStatus": "illustrative", "builtUpDensity": 63, "imperviousCoverage": 74, "treeCanopy": 11, "coolRoofCoverage": 42, "concreteVolumeM3": 109000, "steelMassKg": 12900000 }
+  ]
+}
