@@ -34,3 +34,4 @@ use the editor.
 - Heat scenario state is shared through `ScenarioProvider` (`src/components/coolbeam/scenario-context.tsx`), mounted in `__root.tsx`; every section reads the same plan.
 - Reusable app UI (panels, badges, range and segmented controls, heat grid) lives in `src/components/coolbeam/`; routes compose these rather than restyling inline.
 - Heat band colours are the `--heat-1..5` tokens in `src/styles.css`; never hard-code heat colours in components.
+- The heat exposure screening index lives in `src/lib/engine.ts` (user-named file, exception to the `*-model.ts` naming); UI imports it and never re-implements the formula.
